@@ -1,0 +1,145 @@
+/* Hero slider: full-width image slides with a centered headline and button. */
+.hero-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Until Slick starts, show only the first slide so the page doesn't jump. */
+.hero-slider__track:not(.slick-initialized) .hero-slide:not(:first-child) {
+  display: none;
+}
+
+/* Two classes so this beats slick.css's `.slick-initialized .slick-slide { display: block }`. */
+.hero-slider__track .hero-slide {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--hero-height);
+}
+
+.hero-slide__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Optional white wash over the photo, set by "Overlay opacity". */
+.hero-slide__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: var(--hero-overlay);
+}
+
+.hero-slide__content {
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+  padding: 3rem var(--page-margin, 1.25rem) 4.5rem;
+  text-align: center;
+  color: var(--hero-text);
+}
+
+.hero-slide__heading {
+  margin: 0 0 2.25rem;
+  font-size: clamp(1.6rem, 3.3vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.hero-slide__heading strong,
+.hero-slide__heading b {
+  color: var(--hero-highlight);
+  font-weight: 700;
+}
+
+.hero-slide__button {
+  display: inline-block;
+  padding: 0.55em 2.4em;
+  border: 2px solid var(--hero-highlight);
+  color: var(--hero-highlight);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.hero-slide__button:hover,
+.hero-slide__button:focus-visible {
+  background-color: var(--hero-highlight);
+  color: #fff;
+}
+
+/* Dots */
+.hero-slider .slick-dots {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-slider .slick-dots button {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #8a8a8a;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.hero-slider .slick-dots .slick-active button {
+  background: var(--hero-highlight);
+}
+
+/* Arrows */
+.hero-slider__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: rgb(255 255 255 / 0.6);
+  color: var(--hero-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hero-slider__arrow--prev {
+  left: 1rem;
+}
+
+.hero-slider__arrow--next {
+  right: 1rem;
+}
+
+@media (max-width: 749px) {
+  .hero-slider__track .hero-slide {
+    min-height: min(var(--hero-height), 420px);
+  }
+
+  .hero-slider__arrow {
+    display: none;
+  }
+}

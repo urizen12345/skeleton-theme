@@ -1,0 +1,193 @@
+{% comment %}
+  Hero slider section: full-width image slides, each with a headline and a
+  call-to-action button, rotated with Slick (assets/slick.min.js, which needs
+  assets/jquery.min.js). Bold text in a slide heading is shown in the
+  highlight color. Slides with no image fall back to hero-slide-default.jpg,
+  empty headings and labels fall back to translated defaults, and an empty
+  button link falls back to the all-products collection.
+{% endcomment %}
+
+{{ 'slick.css' | asset_url | stylesheet_tag }}
+{{ 'hero-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'jquery.min.js' | asset_url }}" defer></script>
+<script src="{{ 'slick.min.js' | asset_url }}" defer></script>
+<script src="{{ 'hero-slider.js' | asset_url }}" defer></script>
+
+<div
+  class="hero-slider"
+  style="--hero-height: {{ section.settings.height }}px; --hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --hero-text: {{ section.settings.text_color }}; --hero-highlight: {{ section.settings.highlight_color }};"
+>
+  <div
+    class="hero-slider__track"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="{{ 'hero_slider.label' | t }}"
+    data-hero-slider
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+    data-arrows="{{ section.settings.show_arrows }}"
+    data-dots="{{ section.settings.show_dots }}"
+    data-prev-label="{{ 'hero_slider.previous' | t }}"
+    data-next-label="{{ 'hero_slider.next' | t }}"
+    data-dot-label="{{ 'hero_slider.go_to_slide' | t: number: '__N__' }}"
+  >
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign button_link = block.settings.button_link
+        if button_link == blank
+          assign button_link = routes.all_products_collection_url
+        endif
+      -%}
+
+      <div class="hero-slide" {{ block.shopify_attributes }}>
+        <div class="hero-slide__media">
+          {%- if block.settings.image != blank -%}
+            {%- if forloop.first -%}
+              {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high' }}
+            {%- else -%}
+              {{ block.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', loading: 'lazy' }}
+            {%- endif -%}
+          {%- else -%}
+            <img
+              src="{{ 'hero-slide-default.jpg' | asset_url }}"
+              width="1349"
+              height="867"
+              alt=""
+              {% if forloop.first %}
+                fetchpriority="high"
+              {% else %}
+                loading="lazy"
+              {% endif %}
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="hero-slide__content">
+          <h2 class="hero-slide__heading">
+            {%- if block.settings.heading != blank -%}
+              {{ block.settings.heading }}
+            {%- else -%}
+              {{ 'hero_slider.heading_html' | t }}
+            {%- endif -%}
+          </h2>
+
+          <a class="hero-slide__button" href="{{ button_link }}">
+            {%- if block.settings.button_label != blank -%}
+              {{ block.settings.button_label | escape }}
+            {%- else -%}
+              {{ 'hero_slider.button_label' | t }}
+            {%- endif -%}
+          </a>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.hero_slider",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:labels.slider_height",
+      "min": 300,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 520
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:labels.overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:labels.text_color",
+      "default": "#3d3d3d"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "t:labels.highlight_color",
+      "default": "#8cb43c"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:labels.autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "t:labels.autoplay_speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "t:labels.show_dots",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:labels.show_arrows",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:general.slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:labels.heading",
+          "info": "t:info.hero_heading"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:labels.button_label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:labels.button_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.hero_slider",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

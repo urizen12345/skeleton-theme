@@ -1,0 +1,119 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "404": "Not found",
+    "article": "Article",
+    "block": "Block",
+    "blog": "Blog",
+    "cart": "Cart",
+    "collection": "Collection",
+    "collections": "Collections",
+    "collection_card": "Collection card",
+    "collections_grid": "Collections grid",
+    "colors": "Colors",
+    "column": "Column",
+    "container": "Container",
+    "content": "Content",
+    "feature": "Feature",
+    "featured_banner": "Featured banner",
+    "features": "Features",
+    "fonts": "Fonts",
+    "footer": "Footer",
+    "group": "Group",
+    "header": "Header",
+    "hello_world": "Hello world",
+    "hero_slider": "Hero slider",
+    "layout": "Layout",
+    "liquid_tips": "Liquid tips",
+    "main": "Main",
+    "page": "Page",
+    "password": "Password",
+    "primary": "Primary",
+    "product": "Product",
+    "promo_banner": "Promo banner",
+    "row": "Row",
+    "search": "Search",
+    "secondary": "Secondary",
+    "service": "Service",
+    "services": "Services",
+    "settings": "Settings",
+    "sidebar": "Sidebar",
+    "slide": "Slide",
+    "theme": "Theme",
+    "typography": "Typography",
+    "welcome": "Welcome"
+  },
+  "labels": {
+    "alignment": "Alignment",
+    "autoplay": "Auto-rotate slides",
+    "autoplay_speed": "Change slides every",
+    "background": "Background",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "foreground": "Foreground",
+    "grayscale_images": "Black and white images",
+    "grid_gap": "Grid spacing",
+    "grid_item_width": "Grid item width",
+    "heading": "Heading",
+    "heading_color": "Heading color",
+    "highlight_color": "Highlight color",
+    "icon": "Icon",
+    "icon_color": "Icon color",
+    "image": "Image",
+    "input_corner_radius": "Input corner radius",
+    "layout_direction": "Layout direction",
+    "link": "Link",
+    "menu": "Menu",
+    "customer_account_menu": "Customer account menu",
+    "custom_icon": "Custom icon",
+    "overlay_opacity": "Image overlay opacity",
+    "padding": "Padding",
+    "page_margin": "Page margin",
+    "page_width": "Page width",
+    "show_arrows": "Show arrows",
+    "show_dots": "Show dots",
+    "show_payment_icons": "Show payment icons",
+    "slider_height": "Slider height",
+    "text": "Text",
+    "text_color": "Text color",
+    "text_width": "Text width",
+    "title_color": "Title color"
+  },
+  "info": {
+    "hero_heading": "Bold text is shown in the highlight color.",
+    "custom_icon": "Replaces the icon above. Use a PNG or SVG with a transparent background; it is shown in the icon color.",
+    "grayscale_images": "Images turn to color, and titles to the highlight color, when a card is hovered. Touch screens always show color."
+  },
+  "options": {
+    "alignment": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
+    "icon": {
+      "gauge": "Gauge",
+      "globe": "Globe",
+      "gear": "Gear"
+    },
+    "direction": {
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "page_width": {
+      "narrow": "Narrow",
+      "wide": "Wide"
+    },
+    "size": {
+      "large": "Large",
+      "small": "Small"
+    }
+  }
+}

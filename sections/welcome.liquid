@@ -1,0 +1,91 @@
+{% comment %}
+  Welcome section: a centered heading followed by one or more paragraphs of
+  introductory text. An empty heading or text falls back to translated
+  defaults.
+{% endcomment %}
+
+{{ 'welcome.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="welcome-intro"
+  style="--welcome-heading-color: {{ section.settings.heading_color }}; --welcome-text-color: {{ section.settings.text_color }}; --welcome-background: {{ section.settings.background_color }}; --welcome-padding: {{ section.settings.padding }}px; --welcome-width: {{ section.settings.text_width }}px;"
+>
+  <div class="welcome-intro__inner">
+    <h2 class="welcome-intro__heading">
+      {%- if section.settings.heading != blank -%}
+        {{ section.settings.heading | escape }}
+      {%- else -%}
+        {{ 'welcome.heading' | t }}
+      {%- endif -%}
+    </h2>
+
+    <div class="welcome-intro__text">
+      {%- if section.settings.text != blank -%}
+        {{ section.settings.text }}
+      {%- else -%}
+        {{ 'welcome.text_html' | t }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.welcome",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "t:labels.heading_color",
+      "default": "#8cb43c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:labels.text_color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:labels.background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "text_width",
+      "label": "t:labels.text_width",
+      "min": 600,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:labels.padding",
+      "min": 20,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.welcome"
+    }
+  ]
+}
+{% endschema %}

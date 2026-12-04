@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_slider": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "heading": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "heading": "Slide 2",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "heading": "Slide 3",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "height": 640,
+        "overlay_opacity": 0,
+        "text_color": "#3d3d3d",
+        "highlight_color": "#8cb43c",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "show_dots": true,
+        "show_arrows": false
+      }
+    },
+    "welcome": {
+      "type": "welcome",
+      "settings": {
+        "heading": "Welcome",
+        "text": "<p>ATOM Marketing Consultancy believes that a business succeeds not because it is long established or because it is big, but because there are men and women in it who live it, sleep it, dream it, and build great future plans for it.</p><p>Good management is the art of making problems so interesting and their solutions so constructive that everyone wants to get to work and deal with them. Hence our professional team promise only what we can deliver and delivering more than what we promise.</p><p>We at ATOM have an impenetrable and strong team of competent staff and partners who are fully committed. We believe that for a project be marketed and executed successfully, targeting the right audience is key. This can only be achieved with a close-knit relationship and a complete understanding of the client’s needs and wants.</p>",
+        "heading_color": "#8cb43c",
+        "text_color": "#555555",
+        "background_color": "#ffffff",
+        "text_width": 1200,
+        "padding": 100
+      }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "gauge",
+            "title": "Odio Dignissim Qui",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "globe",
+            "title": "Blanditu Praesent",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "gear",
+            "title": "Luptatum Zzril",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3"
+      ],
+      "settings": {
+        "background_color": "#eeeeee",
+        "icon_color": "#8cb43c",
+        "heading_color": "#3d3d3d",
+        "text_color": "#555555",
+        "padding": 100
+      }
+    },
+    "services": {
+      "type": "services",
+      "blocks": {
+        "service_1": {
+          "type": "service",
+          "settings": {
+            "title": "Events Sounds & Lighting",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+          }
+        },
+        "service_2": {
+          "type": "service",
+          "settings": {
+            "title": "Manpower Solutions",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+          }
+        },
+        "service_3": {
+          "type": "service",
+          "settings": {
+            "title": "Models & Talents",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+          }
+        }
+      },
+      "block_order": ["service_1", "service_2", "service_3"],
+      "settings": {
+        "heading": "Our services"
+      }
+    }
+  },
+  "order": [
+    "hero_slider",
+    "welcome",
+    "features",
+    "services"
+  ]
+}

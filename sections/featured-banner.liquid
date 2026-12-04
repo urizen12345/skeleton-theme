@@ -1,0 +1,106 @@
+{% comment %}
+  Featured banner section: a full-width banner with a heading, supporting
+  text, and a call-to-action button. Merchants can add, edit, reorder, and
+  remove it in the theme editor on JSON templates such as page.landing.json.
+  Empty text settings fall back to translated defaults, and an empty link
+  falls back to the all-products collection.
+{% endcomment %}
+
+{%- liquid
+  assign button_link = section.settings.button_link
+  if button_link == blank
+    assign button_link = routes.all_products_collection_url
+  endif
+-%}
+
+<div
+  class="block-container"
+  style="--text-align: {{ section.settings.alignment }};"
+>
+  <div
+    class="promo-banner full-width"
+    style="--promo-banner-background: {{ section.settings.background_color }}; --promo-banner-foreground: {{ section.settings.foreground_color }};"
+  >
+    <div class="promo-banner__content">
+      <h2 class="promo-banner__heading">
+        {%- if section.settings.heading != blank -%}
+          {{ section.settings.heading | escape }}
+        {%- else -%}
+          {{ 'promo_banner.heading' | t }}
+        {%- endif -%}
+      </h2>
+
+      <p class="promo-banner__text">
+        {%- if section.settings.text != blank -%}
+          {{ section.settings.text | escape }}
+        {%- else -%}
+          {{ 'promo_banner.text' | t }}
+        {%- endif -%}
+      </p>
+
+      <a class="promo-banner__button" href="{{ button_link }}">
+        {%- if section.settings.button_label != blank -%}
+          {{ section.settings.button_label | escape }}
+        {%- else -%}
+          {{ 'promo_banner.button_label' | t }}
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.featured_banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "options": [
+        { "value": "left", "label": "t:options.alignment.left" },
+        { "value": "center", "label": "t:options.alignment.center" },
+        { "value": "right", "label": "t:options.alignment.right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:labels.background",
+      "default": "#1f2a44"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "t:labels.foreground",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.featured_banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+/* Welcome section: centered heading and intro paragraphs. */
+.welcome-intro {
+  padding: var(--welcome-padding) var(--page-margin, 1.25rem);
+  background-color: var(--welcome-background);
+  text-align: center;
+}
+
+.welcome-intro__inner {
+  max-width: var(--welcome-width);
+  margin: 0 auto;
+}
+
+.welcome-intro__heading {
+  margin: 0 0 2.5rem;
+  color: var(--welcome-heading-color);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.welcome-intro__text {
+  color: var(--welcome-text-color);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.welcome-intro__text p {
+  margin: 0 0 1.75em;
+}
+
+.welcome-intro__text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 749px) {
+  .welcome-intro {
+    padding-block: calc(var(--welcome-padding) * 0.6);
+  }
+
+  .welcome-intro__heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .welcome-intro__text {
+    font-size: 1rem;
+  }
+}

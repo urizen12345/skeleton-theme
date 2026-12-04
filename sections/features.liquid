@@ -1,0 +1,137 @@
+{% comment %}
+  Features section: a row of columns, each with a circled line icon, a title,
+  and a short description. Icons are drawn as CSS masks, so they take the
+  section's icon color: pick one of the built-in icons, or upload a custom
+  icon (a transparent PNG or SVG works best). An empty title or text falls
+  back to translated defaults.
+{% endcomment %}
+
+{{ 'features.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="features"
+  style="--features-background: {{ section.settings.background_color }}; --features-icon-color: {{ section.settings.icon_color }}; --features-heading-color: {{ section.settings.heading_color }}; --features-text-color: {{ section.settings.text_color }}; --features-padding: {{ section.settings.padding }}px;"
+>
+  <div class="features__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        if block.settings.custom_icon != blank
+          assign icon_url = block.settings.custom_icon | image_url: width: 200
+        else
+          assign icon_file = 'icon-' | append: block.settings.icon | append: '.png'
+          assign icon_url = icon_file | asset_url
+        endif
+      -%}
+
+      <div class="feature" {{ block.shopify_attributes }}>
+        <div class="feature__icon-ring">
+          <span class="feature__icon" style="--feature-icon: url('{{ icon_url }}');"></span>
+        </div>
+
+        <h3 class="feature__title">
+          {%- if block.settings.title != blank -%}
+            {{ block.settings.title | escape }}
+          {%- else -%}
+            {{ 'features.title' | t }}
+          {%- endif -%}
+        </h3>
+
+        <div class="feature__text">
+          {%- if block.settings.text != blank -%}
+            {{ block.settings.text }}
+          {%- else -%}
+            {{ 'features.text_html' | t }}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.features",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:labels.background",
+      "default": "#eeeeee"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:labels.icon_color",
+      "default": "#8cb43c"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "t:labels.heading_color",
+      "default": "#3d3d3d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:labels.text_color",
+      "default": "#555555"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:labels.padding",
+      "min": 20,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "t:general.feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:labels.icon",
+          "options": [
+            { "value": "gauge", "label": "t:options.icon.gauge" },
+            { "value": "globe", "label": "t:options.icon.globe" },
+            { "value": "gear", "label": "t:options.icon.gear" }
+          ],
+          "default": "gauge"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "t:labels.custom_icon",
+          "info": "t:info.custom_icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.features",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "gauge" } },
+        { "type": "feature", "settings": { "icon": "globe" } },
+        { "type": "feature", "settings": { "icon": "gear" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

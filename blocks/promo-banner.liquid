@@ -1,0 +1,94 @@
+{% doc %}
+  Renders a full-width promotional banner with a heading, supporting text,
+  and a call-to-action button. All text, the button link, and the colors are
+  editable in the theme editor; empty text settings fall back to translated
+  defaults, and an empty link falls back to the all-products collection.
+
+  @param {string} [content] - Optional extra markup rendered below the button.
+
+  @example
+  {% block 'container', alignment: 'center' %}
+    {% block 'promo-banner' %}{% endblock %}
+  {% endblock %}
+{% enddoc %}
+
+{%- liquid
+  assign button_link = block.settings.button_link
+  if button_link == blank
+    assign button_link = routes.all_products_collection_url
+  endif
+-%}
+
+<div
+  class="promo-banner full-width"
+  style="--promo-banner-background: {{ block.settings.background_color }}; --promo-banner-foreground: {{ block.settings.foreground_color }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="promo-banner__content">
+    <h2 class="promo-banner__heading">
+      {%- if block.settings.heading != blank -%}
+        {{ block.settings.heading | escape }}
+      {%- else -%}
+        {{ 'promo_banner.heading' | t }}
+      {%- endif -%}
+    </h2>
+
+    <p class="promo-banner__text">
+      {%- if block.settings.text != blank -%}
+        {{ block.settings.text | escape }}
+      {%- else -%}
+        {{ 'promo_banner.text' | t }}
+      {%- endif -%}
+    </p>
+
+    <a class="promo-banner__button" href="{{ button_link }}">
+      {%- if block.settings.button_label != blank -%}
+        {{ block.settings.button_label | escape }}
+      {%- else -%}
+        {{ 'promo_banner.button_label' | t }}
+      {%- endif -%}
+    </a>
+
+    {{ content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.promo_banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:labels.background",
+      "default": "#1f2a44"
+    },
+    {
+      "type": "color",
+      "id": "foreground_color",
+      "label": "t:labels.foreground",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}

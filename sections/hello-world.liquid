@@ -1,0 +1,92 @@
+{% comment %}
+  Homepage welcome section: the skeleton theme's welcome message,
+  getting-started highlights, and Liquid tips card. Mirrors the markup of the
+  hello-world and liquid-tips blocks, because block tags can't be used inside
+  sections, so the homepage can be a JSON template.
+{% endcomment %}
+
+{%- liquid
+  assign tips = 'hello_world.liquid_tips_1,hello_world.liquid_tips_2,hello_world.liquid_tips_3' | split: ','
+  assign tip_count = tips.size
+  assign seed = 'now' | date: '%N'
+-%}
+
+<div class="block-container" style="--text-align: left;">
+  <div class="welcome full-width">
+    <div class="welcome-content">
+      <div>
+        <h1>{{ 'hello_world.title' | t }}</h1>
+
+        <p class="welcome-description">
+          {{ 'hello_world.intro' | t }}
+        </p>
+
+        <p class="welcome-description">
+          {{ 'hello_world.description' | t }}
+        </p>
+      </div>
+      <div class="icon">
+        <img src="{{ 'shoppy-x-ray.svg' | asset_url }}" width="300" height="300" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="highlights">
+    <div class="highlight">
+      <h3>{{ 'hello_world.key_concepts_title' | t }}</h3>
+      <p class="highlight-description">
+        {{ 'hello_world.key_concepts_body' | t }}
+      </p>
+      <p>{{ 'hello_world.key_concepts_link' | t | link_to: 'https://shopify.dev/docs/storefronts/themes/architecture' }}</p>
+    </div>
+
+    <div class="highlight">
+      <h3>{{ 'hello_world.liquid_title' | t }}</h3>
+      <p class="highlight-description">
+        {{ 'hello_world.liquid_body' | t }}
+      </p>
+      <p>{{ 'hello_world.liquid_link' | t | link_to: 'https://shopify.dev/docs/api/liquid' }}</p>
+    </div>
+
+    <div class="highlight">
+      <h3>{{ 'hello_world.best_practices_title' | t }}</h3>
+      <p class="highlight-description">
+        {{ 'hello_world.best_practices_body' | t }}
+      </p>
+      <p>{{ 'hello_world.best_practices_link' | t | link_to: 'https://shopify.dev/docs/storefronts/themes/best-practices' }}</p>
+    </div>
+
+    <div class="highlight">
+      <h3>{{ 'hello_world.liquid_tips_title' | t }}</h3>
+
+      {% partial 'liquid-tip' %}
+        {%- if tip_count > 0 -%}
+          {%- assign index = seed | modulo: tip_count -%}
+          {%- for tip in tips limit: 1 offset: index -%}
+            <p class="highlight-description">{{ tip | t }}</p>
+          {%- endfor -%}
+        {%- endif -%}
+      {% endpartial %}
+
+      <p>
+        <a role="button" tabindex="0" data-refresh-tip>
+          {{ 'hello_world.liquid_tips_refresh' | t }}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'liquid-tips.js' | asset_url }}" type="module"></script>
+
+{% schema %}
+{
+  "name": "t:general.hello_world",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.hello_world"
+    }
+  ]
+}
+{% endschema %}
