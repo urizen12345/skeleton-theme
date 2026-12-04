@@ -113,27 +113,83 @@
           "type": "service",
           "settings": {
             "title": "Events Sounds & Lighting",
-            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>",
+            "link": ""
           }
         },
         "service_2": {
           "type": "service",
           "settings": {
             "title": "Manpower Solutions",
-            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>",
+            "link": ""
           }
         },
         "service_3": {
           "type": "service",
           "settings": {
             "title": "Models & Talents",
-            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>"
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur imperdiet hendrerit volutpat. Sed in nunc nec ligula consectetur mollis in vel justo.</p>",
+            "link": ""
           }
         }
       },
-      "block_order": ["service_1", "service_2", "service_3"],
+      "block_order": [
+        "service_1",
+        "service_2",
+        "service_3"
+      ],
       "settings": {
-        "heading": "Our services"
+        "heading": "Our services",
+        "grayscale": true,
+        "heading_color": "#8cb43c",
+        "title_color": "#3d3d3d",
+        "highlight_color": "#8cb43c",
+        "text_color": "#555555",
+        "background_color": "#ffffff",
+        "padding": 80
+      }
+    },
+    "features_RJKcfA": {
+      "type": "features",
+      "blocks": {
+        "feature_R6nAfq": {
+          "type": "feature",
+          "settings": {
+            "icon": "gauge",
+            "title": "",
+            "text": ""
+          }
+        },
+        "feature_XFrpLN": {
+          "type": "feature",
+          "settings": {
+            "icon": "globe",
+            "title": "",
+            "text": ""
+          }
+        },
+        "feature_7fqjwF": {
+          "type": "feature",
+          "settings": {
+            "icon": "gear",
+            "title": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_R6nAfq",
+        "feature_XFrpLN",
+        "feature_7fqjwF"
+      ],
+      "name": "t:general.features",
+      "settings": {
+        "background_color": "#eeeeee",
+        "icon_color": "#D0FF73",
+        "heading_color": "#FF0000",
+        "text_color": "#DF3636",
+        "padding": 100
       }
     }
   },
@@ -141,6 +197,7 @@
     "hero_slider",
     "welcome",
     "features",
-    "services"
+    "services",
+    "features_RJKcfA"
   ]
 }
